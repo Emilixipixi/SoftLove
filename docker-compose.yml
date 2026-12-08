@@ -1,0 +1,24 @@
+# PostgreSQL para desarrollo. El backend y el frontend corren en local con recarga en caliente.
+services:
+  db:
+    image: postgres:16
+    container_name: softlove-db
+    environment:
+      POSTGRES_USER: softlove
+      POSTGRES_PASSWORD: softlove
+      POSTGRES_DB: softlove
+    ports:
+      # 5433 en la PC: el 5432 suele estar ocupado por un PostgreSQL instalado en Windows.
+      - "5433:5432"
+    volumes:
+      - softlove-db:/var/lib/postgresql/data
+      # Crea también la base de pruebas (softlove_test) la primera vez.
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U softlove -d softlove"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  softlove-db:
