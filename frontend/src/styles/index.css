@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/fredoka';
+
+/*
+  Tokens de diseño SoftLove (aprobados en la Fase 1).
+  Los colores de marca #A855F7 y #8B5CF6 no pasan AA como texto sobre el fondo:
+  se usan en gradientes y detalles. Para texto se usan los tonos derivados *-text.
+
+  Rediseño kawaii (3 de diciembre de 2026, aprobado): pasteles, tinta ciruela, letra redondeada
+  (Fredoka) y piezas "de plastilina" con borde inferior grueso, como un videojuego.
+  Antes: rediseño "SoftBot en escena" (2 de diciembre de 2026): fondos claros y de colores.
+  Los mismos nombres de tokens cambian de valor según el escenario (claro, cielo, uva u oscuro),
+  así cada pantalla conserva su contraste sin duplicar clases. "white" pasa a ser el color de
+  la tinta en los escenarios claros; para un blanco real se usa "paper".
+*/
+@theme {
+  --color-sl-violet: #a855f7;
+  --color-sl-pink: #ec4899;
+  --color-sl-purple: #8b5cf6;
+  --color-sl-sky: #38bdf8;
+  --color-sl-white: #ffffff;
+  --color-sl-bg: #17152d;
+  --color-sl-surface: #1e1b3a;
+
+  --color-sl-violet-text: #c084fc; /* 6.7:1 sobre el fondo */
+  --color-sl-pink-text: #f472b6; /* 6.7:1 */
+  --color-sl-muted: #cfcbe6; /* texto secundario */
+  --color-sl-subtle: #a9a3cc; /* 7.5:1, etiquetas */
+  --color-sl-button-from: #7c3aed; /* blanco encima: 5.7:1 */
+  --color-sl-button-to: #db2777; /* blanco encima: 4.6:1 */
+
+  /* Paleta del rediseño */
+  --color-paper: #ffffff;
+  --color-ink: #4b2a5c; /* tinta ciruela: textos en fondos claros */
+  --color-lila: #fff4f9;
+  --color-cielo: #cdeaff;
+  --color-uva: #c4377a; /* frambuesa: color principal (blanco encima: 5:1) */
+  --color-uva-deep: #8f2257;
+  --color-chicle: #ff8fbf;
+  --color-limon: #ffe27a;
+  --color-menta: #c9f2d8;
+  --color-rosa: #ffd6ec;
+  --color-vainilla: #fff2a8;
+  --color-lavanda: #e3d9ff;
+
+  --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.75rem;
+
+  /* Variante kawaii (propuesta del 3 de diciembre de 2026). */
+  --font-round: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --color-k-bg: #fff4f9;
+  --color-k-ink: #4b2a5c; /* 11:1 sobre k-bg */
+  --color-k-muted: #75557f; /* 6:1 sobre k-bg */
+  --color-k-pink: #ffb8d6;
+  --color-k-berry: #c4377a; /* blanco encima: 5:1 */
+  --color-k-mint: #c6f1dc;
+  --color-k-lav: #e7dcff;
+  --color-k-butter: #fff0a6;
+  --color-k-sky: #cdeaff;
+  --color-k-peach: #ffdccb;
+}
+
+/* Escenarios: valores de los tokens según el fondo. */
+@layer base {
+  :root,
+  .scene-light {
+    --color-white: #4b2a5c;
+    --color-sl-bg: #fff4f9;
+    --color-sl-surface: #ffffff;
+    --color-sl-muted: #6b4b77; /* 6.9:1 sobre el fondo */
+    --color-sl-subtle: #75557f; /* 6:1 */
+    --color-sl-sky: #1f65b8; /* 5.6:1 */
+    --color-sl-violet-text: #7b35c2; /* 5.5:1 */
+    --color-sl-pink-text: #b8285a; /* 5.6:1 */
+    --color-sl-violet: #c29bff;
+    --color-sl-purple: #7b35c2;
+    --color-sl-pink: #ff8fbf;
+    --color-sl-button-from: #c4377a;
+    --color-sl-button-to: #d9558f;
+    --scene-dot: #ffd9ea;
+    --scene-ink: #4b2a5c;
+    --toy-edge: rgb(75 42 92 / 0.16);
+  }
+  .scene-cielo {
+    --color-sl-bg: #eef8ff;
+    --scene-dot: #cdeaff;
+  }
+  /* Noche kawaii: pantalla Live (proyector). Fondo ciruela oscuro y pasteles brillantes encima,
+     para que se lea bien de lejos y con luz en el auditorio. */
+  .scene-stage {
+    --color-white: #ffffff;
+    --color-sl-bg: #2a1442;
+    --color-sl-surface: #4b2a5c;
+    --color-sl-muted: #ecdcf5;
+    --color-sl-subtle: #d9c3e8;
+    --color-sl-sky: #a9dbff;
+    --color-sl-violet-text: #d9c3ff;
+    --color-sl-pink-text: #ffb8d6;
+    --color-sl-violet: #c29bff;
+    --color-sl-pink: #ff8fbf;
+    --scene-dot: #3b2055;
+    --scene-ink: #1a0b29;
+    --toy-edge: #1a0b29;
+  }
+  /* Oscuro: Dúo en pantalla (sus colores de modo van aparte). */
+  .scene-dark {
+    --color-white: #ffffff;
+    --color-sl-bg: #0b0b0b;
+    --color-sl-muted: #d4d4d4;
+    --color-sl-subtle: #a3a3a3;
+    --color-sl-sky: #7dd3fc;
+    --color-sl-pink-text: #ff8cc6;
+    --color-sl-violet-text: #c9b8ff;
+    --scene-dot: rgb(255 255 255 / 0.09);
+    --scene-ink: #000000;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-sl-bg);
+    color: var(--color-white);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    /* Títulos repartidos en líneas parejas; párrafos sin palabras sueltas al final. */
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-uva);
+    outline-offset: 3px;
+  }
+}
+
+/* Estilo "juguete" kawaii: pieza de plastilina con brillo arriba y borde inferior grueso
+   (sin contorno negro). Sirve igual sobre blanco y sobre colores. */
+@utility toy {
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.55),
+    0 5px 0 var(--toy-edge, rgb(75 42 92 / 0.16)),
+    0 14px 22px -12px rgb(75 42 92 / 0.32);
+}
+@utility toy-press {
+  transition:
+    translate 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+  &:active {
+    translate: 0 3px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.55),
+      0 2px 0 var(--toy-edge, rgb(75 42 92 / 0.16)),
+      0 6px 12px -8px rgb(75 42 92 / 0.32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Variante kawaii 3D: piezas de plastilina con borde inferior grueso, como botones de videojuego. */
+@utility clay {
+  box-shadow:
+    inset 0 3px 0 var(--clay-hi, rgb(255 255 255 / 0.9)),
+    inset 0 -5px 0 rgb(75 42 92 / 0.07),
+    0 7px 0 var(--clay-edge, #f2c9dd),
+    0 22px 34px -14px rgb(75 42 92 / 0.38);
+}
+/* Título de juego: tinta con contorno blanco grueso y una sombra de volumen. */
+@utility game-title {
+  -webkit-text-stroke: 0.22em #ffffff;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.12em 0 #ffb8d6,
+    0 0.22em 0 rgb(75 42 92 / 0.25);
+}
+
+/*
+ * Landing en rojo, negro y blanco (pedido de Emilio, 4 de diciembre de 2026).
+ * Fuera de @layer a propósito: así reemplaza los tonos kawaii solo dentro de la landing.
+ */
+.landing-rojo {
+  --color-white: #141414;
+  --color-k-ink: #141414;
+  --color-k-muted: #4f4f4f; /* 8:1 sobre blanco */
+  --color-k-berry: #e11d2e;
+  --color-k-pink: #e11d2e;
+  --color-k-mint: #141414;
+  --color-k-butter: #bdbdbd;
+  --color-k-lav: #141414;
+  --color-k-bg: #f1f1f1;
+}
+/* Zonas negras de la landing (portada, invitación y pie). */
+.landing-rojo .landing-oscuro {
+  --color-white: #ffffff;
+  --color-k-muted: #d0d0d0; /* 12:1 sobre negro */
+}
+.landing-rojo .game-title {
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0.09em 0 #e11d2e;
+}
+.landing-rojo .landing-oscuro .game-title {
+  color: #ffffff;
+}
+.landing-rojo .clay {
+  box-shadow:
+    inset 0 -5px 0 rgb(0 0 0 / 0.05),
+    0 7px 0 #e11d2e,
+    0 22px 34px -14px rgb(0 0 0 / 0.3);
+}
