@@ -1,4 +1,7 @@
 # PostgreSQL para desarrollo. El backend y el frontend corren en local con recarga en caliente.
+# Uso (desde esta carpeta): docker compose up -d
+# Nombre fijo del proyecto: así se reutiliza el mismo volumen de datos aunque el archivo cambie de carpeta.
+name: prototipo-softlove
 services:
   db:
     image: postgres:16
